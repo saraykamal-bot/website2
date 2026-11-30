@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Flow & Glow | Move easy, shine bright</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Booking calendar */
+        .booking-page { width: 94%; margin: 30px auto 50px; }
+
+        .page-title { text-align: center; margin-bottom: 25px; }
+
+        .page-title h1,
+        .panel h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        .page-title h1 { font-size: clamp(30px, 4vw, 46px); }
+        .page-title span { color: #e77794; }
+        .page-title p { margin-top: 8px; color: #75545c; }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1.5px solid #ffd0dc;
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(220, 120, 150, 0.08);
+        }
+
+        .panel h2 { font-size: 23px; margin-bottom: 15px; }
+
+        .fields {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .fields label { display: block; font-size: 14px; font-weight: 600; }
+
+        .fields input,
+        .fields select {
+            display: block;
+            width: 100%;
+            margin-top: 7px;
+            padding: 12px 14px;
+            font: inherit;
+            color: #462b32;
+            background: white;
+            border: 1.5px solid #f8afc1;
+            border-radius: 14px;
+        }
+
+        /* Calendar */
+
+        .year-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .year-bar strong {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: #df6384;
+        }
+
+        .year-bar button {
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: #e87997;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .year-bar button:disabled { opacity: 0.35; cursor: default; }
+
+        .months {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .month {
+            background: #fffafa;
+            border: 1px solid #f8afc1;
+            border-radius: 22px;
+            padding: 15px 10px;
+        }
+
+        .month h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #922e4b;
+        }
+
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+            text-align: center;
+        }
+
+        .week-day { font-size: 12px; font-weight: 700; color: #d96d8c; padding: 4px 0; }
+
+        .day {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            font: inherit;
+            font-size: 13px;
+            color: #462b32;
+            cursor: pointer;
+        }
+
+        .day:hover:not(:disabled) { background: #ffe0e9; }
+        .day:disabled { color: #cdbcc0; cursor: default; }
+        .day.selected, .day.selected:hover { background: #df6384; color: white; }
+
+        /* Confirm */
+
+        .confirm-area { text-align: center; }
+
+        .confirm-btn {
+            margin-top: 18px;
+            padding: 16px 50px;
+            border: none;
+            border-radius: 35px;
+            background: linear-gradient(135deg, #f18ca7, #df6384);
+            color: white;
+            font: inherit;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        #chosen-date { font-size: 18px; margin-top: 20px; }
+        #message { margin-top: 15px; font-weight: 600; color: #a32f50; }
+        #message.ok { color: #1e7a45; }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- 1. NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <a href="#" class="logo">
+
+            <span class="lotus">❀</span>
+
+            <div class="logo-text">
+                <h2>Flow & Glow</h2>
+                <p>Move easy, shine bright.”</p>
+            </div>
+
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="#" class="active">Home</a>
+            <a href="#classes">Classes⌄</a>
+            <a href="#therapy">Therapy</a>
+            <a href="#welcome">About</a>
+            <a href="#classes">Blog</a>
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+        
+<a href="signin.html" class="account-btn">
+    <span>♙</span>
+    My Account
+</a>
+
+    </header>
+
+    <!-- 2. WELCOME SECTION -->
+
+    <main id="home-view">
+
+        <!-- CLASS INTRODUCTION (opens when a class card is clicked) -->
+
+        <section id="class-intro" class="class-intro" hidden>
+
+            <aside class="side-bar">
+                <span class="side-icon">❀</span>
+                <p class="vertical-text left-text" id="left-text"></p>
+            </aside>
+
+            <div class="intro-photo">
+                <img id="intro-image" src="pilates-photo.jpg" alt="Pilates class">
+            </div>
+
+            <div class="intro-content">
+
+                <p class="small-title">FLOW &amp; GLOW EXPERIENCE</p>
+
+                <h1>
+                    Discover the Power of
+                    <span id="class-title">Pilates</span>
+                </h1>
+
+                <p class="intro-description" id="class-description"></p>
+
+                <a href="#booking" class="intro-btn book-link" id="book-button" data-class="pilates">
+                    Book Your Class →
+                </a>
+
+                <button type="button" onclick="closeClassIntro()" class="close-btn">
+                    ✕ Close
+                </button>
+
+            </div>
+
+            <aside class="side-bar">
+                <span class="side-icon">❀</span>
+                <p class="vertical-text" id="right-text"></p>
+            </aside>
+
+        </section>
+
+        <section class="welcome-section" id="welcome">
+
+            <!-- BOOK A CLASS -->
+
+            <div class="booking-box">
+
+                <h2><a href="#booking" class="book-link">Book a Class:</a></h2>
+
+                <div class="booking-options">
+
+                    <a href="#booking" class="online-btn book-link" data-type="online">
+                        <span>▣</span>
+                        Online
+                    </a>
+
+                    <a href="#booking" class="studio-btn book-link" data-type="studio">
+                        <span>📍</span>
+                        On Site
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- WELCOME MESSAGE -->
+
+            <div class="welcome-message">
+
+                <div class="welcome-text">
+
+                    <h1>
+                        Welcome to
+                        <span>Flow & Glow!</span>
+                    </h1>
+
+                    <p>
+                        Roll & Soul: Move the body, feed the soul.
+                    </p>
+
+                </div>
+
+                <div class="welcome-lotus">
+                    ♧
+                </div>
+
+                <span class="heart">♡</span>
+
+            </div>
+
+        </section>
+
+        <!-- 3. OUR CLASSES -->
+
+        <section class="classes-section" id="classes">
+
+            <div class="class-card" data-class="pilates">
+
+                <img
+                    src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900"
+                    alt="Pilates Class"
+                >
+
+                <div class="class-details">
+
+                    <div class="class-icon">♧</div>
+
+                    <div class="class-description">
+
+                        <h2>Pilates</h2>
+
+                        <p>
+                            Build core strength & improve posture
+                        </p>
+
+                    </div>
+                    
+
+                    <a href="#class-intro" class="arrow-btn" aria-label="About pilates">
+                        →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="class-card" data-class="yoga">
+
+                <img
+                    src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900"
+                    alt="Yoga Class"
+                >
+
+                <div class="class-details">
+
+                    <div class="class-icon">❀</div>
+
+                    <div class="class-description">
+
+                        <h2>Yoga</h2>
+
+                        <p>
+                            Reduce stress & increase flexibility
+                        </p>
+
+                    </div>
+
+                    <a href="#class-intro" class="arrow-btn" aria-label="About yoga">
+                        →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="class-card" data-class="therapy" id="therapy">
+
+                <img
+                    src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900"
+                    alt="Physical Therapy"
+                >
+
+                <div class="class-details">
+
+                    <div class="class-icon">✚</div>
+
+                    <div class="class-description">
+
+                        <h2>Physical Therapy</h2>
+
+                        <p>
+                            Recover, Heal & Move Freely
+                        </p>
+
+                    </div>
+
+                    <a href="#class-intro" class="arrow-btn" aria-label="About therapy">
+                        →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 4. LOCATION & VIDEO PLATFORM -->
+
+        <section class="bottom-options" id="contact">
+
+            <a href="location.html" class="bottom-btn">
+
+                <span class="bottom-icon">📍</span>
+
+                Location
+
+                <span>→</span>
+
+            </a>
+
+            <div class="vertical-line"></div>
+
+            <a href="video.html" class="bottom-btn">
+
+                <span class="bottom-icon">▶</span>
+
+                Video Platform
+
+                <span>→</span>
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- BOOKING PAGE WITH CALENDAR -->
+
+    <main class="booking-page" id="booking-view" hidden>
+
+        <div class="page-title">
+            <h1>Book Your <span>Class</span></h1>
+            <p>Choose your class, pick a date and send your details.</p>
+        </div>
+
+        <form id="booking-form">
+
+            <section class="panel">
+                <h2>1. Your class</h2>
+
+                <div class="fields">
+                    <label>Class
+                        <select id="class-name" required>
+                            <option value="pilates">Pilates</option>
+                            <option value="yoga">Yoga</option>
+                            <option value="therapy">Physical Therapy</option>
+                        </select>
+                    </label>
+
+                    <label>Booking option
+                        <select id="class-type" required>
+                            <option value="online">Online</option>
+                            <option value="studio">On Site</option>
+                        </select>
+                    </label>
+
+                    <!-- Change these to your real class times -->
+                    <label>Time
+                        <select id="class-time" required>
+                            <option value="">Choose a time</option>
+                            <option>09:00</option>
+                            <option>11:00</option>
+                            <option>14:00</option>
+                            <option>17:00</option>
+                            <option>19:00</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>2. Pick a date</h2>
+
+                <div class="year-bar">
+                    <button type="button" id="prev-year" aria-label="Previous year">‹</button>
+                    <strong id="year-label"></strong>
+                    <button type="button" id="next-year" aria-label="Next year">›</button>
+                </div>
+
+                <div class="months" id="months"></div>
+            </section>
+
+            <section class="panel">
+                <h2>3. Your details</h2>
+
+                <div class="fields">
+                    <label>First name
+                        <input type="text" id="first-name" autocomplete="given-name" required>
+                    </label>
+
+                    <label>Last name
+                        <input type="text" id="last-name" autocomplete="family-name" required>
+                    </label>
+
+                    <label>Email
+                        <input type="email" id="email" autocomplete="email" required>
+                    </label>
+                </div>
+
+                <div class="confirm-area">
+                    <p id="chosen-date">No date chosen yet</p>
+                    <button type="submit" class="confirm-btn">Confirm Booking →</button>
+                    <p id="message" role="status"></p>
+                </div>
+            </section>
+
+        </form>
+
+    </main>
+
+    <!-- 5. FOOTER -->
+
+    <footer>
+
+        <p>© 2026 WellMove. Move • Heal • Thrive.</p>
+
+    </footer>
+
+    <script>
+        // Text shown for each class. Edit it here.
+        const classes = {
+            pilates: {
+                title: "Pilates",
+                image: "pilates-photo.jpg",
+                left: "MOVE YOUR BODY • BUILD YOUR STRENGTH",
+                right: "BALANCE • FLEXIBILITY • WELLNESS",
+                text: "Pilates is more than just exercise. It is a journey towards a stronger body, better posture, and a healthier lifestyle. Through controlled movements and mindful breathing, discover a new way to move, feel, and live."
+            },
+            yoga: {
+                title: "Yoga",
+                image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900",
+                left: "BREATHE DEEPLY • FIND YOUR CALM",
+                right: "PEACE • FLEXIBILITY • MINDFULNESS",
+                text: "Yoga is a moment for yourself. Through gentle poses and mindful breathing, you can reduce stress, increase flexibility, and reconnect your body and mind."
+            },
+            therapy: {
+                title: "Physical Therapy",
+                image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900",
+                left: "RECOVER SAFELY • MOVE FREELY",
+                right: "HEALING • MOBILITY • STRENGTH",
+                text: "Physical therapy supports your recovery step by step. With guided exercises suited to your needs, you can rebuild strength, improve mobility, and move with confidence."
+            }
+        };
+
+        const intro = document.getElementById("class-intro");
+
+        function showClass(name) {
+            const info = classes[name];
+
+            document.getElementById("class-title").textContent = info.title;
+            document.getElementById("class-description").textContent = info.text;
+            document.getElementById("left-text").textContent = info.left;
+            document.getElementById("right-text").textContent = info.right;
+            document.getElementById("book-button").dataset.class = name;
+
+            const image = document.getElementById("intro-image");
+            image.src = info.image;
+            image.alt = info.title + " class";
+
+            intro.hidden = false;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function closeClassIntro() {
+            intro.hidden = true;
+            document.getElementById("classes").scrollIntoView({ behavior: "smooth" });
+        }
+
+        // Clicking a card (or its arrow) opens the introduction
+        document.querySelectorAll(".class-card").forEach(function (card) {
+            card.addEventListener("click", function (event) {
+                event.preventDefault();
+                showClass(card.dataset.class);
+            });
+        });
+    </script>
+
+    <!-- Calendar code -->
+    <script>
+    (function () {
+        const monthNames = ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"];
+
+        const byId = (id) => document.getElementById(id);
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const firstYear = today.getFullYear();
+        const lastYear = firstYear + 2;
+
+        // In November and December, open on next year so all months can be booked
+        let year = today.getMonth() >= 10 ? firstYear + 1 : firstYear;
+        let selectedDate = null;
+
+        function formatDate(date) {
+            return date.toLocaleDateString("en-GB",
+                { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        }
+
+        function showMessage(text, ok) {
+            byId("message").textContent = text;
+            byId("message").className = ok ? "ok" : "";
+        }
+
+        // Draws January to December for the chosen year
+        function drawCalendar() {
+            byId("year-label").textContent = year;
+            byId("prev-year").disabled = year === firstYear;
+            byId("next-year").disabled = year === lastYear;
+            byId("months").innerHTML = "";
+
+            monthNames.forEach(function (monthName, month) {
+                const box = document.createElement("div");
+                box.className = "month";
+                box.innerHTML = "<h3>" + monthName + "</h3>";
+
+                const grid = document.createElement("div");
+                grid.className = "days";
+
+                ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].forEach(function (name) {
+                    grid.insertAdjacentHTML("beforeend", '<span class="week-day">' + name + "</span>");
+                });
+
+                // Empty spaces before day 1
+                const start = new Date(year, month, 1).getDay();
+                for (let i = 0; i < start; i++) {
+                    grid.appendChild(document.createElement("span"));
+                }
+
+                const total = new Date(year, month + 1, 0).getDate();
+                for (let day = 1; day <= total; day++) {
+                    const date = new Date(year, month, day);
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "day";
+                    button.textContent = day;
+                    button.setAttribute("aria-label", formatDate(date));
+                    button.disabled = date < today;   // past days cannot be booked
+
+                    if (selectedDate && date.getTime() === selectedDate.getTime()) {
+                        button.classList.add("selected");
+                    }
+
+                    button.addEventListener("click", function () {
+                        const old = document.querySelector(".day.selected");
+                        if (old) old.classList.remove("selected");
+                        button.classList.add("selected");
+                        selectedDate = date;
+                        byId("chosen-date").textContent = "Your date: " + formatDate(date);
+                        showMessage("");
+                    });
+
+                    grid.appendChild(button);
+                }
+
+                box.appendChild(grid);
+                byId("months").appendChild(box);
+            });
+        }
+
+        byId("prev-year").addEventListener("click", function () { year--; drawCalendar(); });
+        byId("next-year").addEventListener("click", function () { year++; drawCalendar(); });
+
+        byId("booking-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (!selectedDate) {
+                return showMessage("Please choose a date on the calendar.");
+            }
+
+            const booking = {
+                className: byId("class-name").value,
+                type: byId("class-type").value,
+                time: byId("class-time").value,
+                date: formatDate(selectedDate),
+                firstName: byId("first-name").value.trim(),
+                lastName: byId("last-name").value.trim(),
+                email: byId("email").value.trim()
+            };
+
+            // Demo only: the booking is saved in this browser, not sent to the studio
+            try {
+                const saved = JSON.parse(localStorage.getItem("fg_bookings")) || [];
+                saved.push(booking);
+                localStorage.setItem("fg_bookings", JSON.stringify(saved));
+            } catch (error) {
+                return showMessage("Your browser could not save the booking.");
+            }
+
+            const classText = byId("class-name").selectedOptions[0].text;
+            const typeText = byId("class-type").selectedOptions[0].text;
+
+            showMessage("Booking saved on this device: " + classText + " (" + typeText + "), " +
+                booking.date + " at " + booking.time + ".", true);
+        });
+
+        drawCalendar();
+    
+        // Booking buttons: select the option that was clicked
+        document.querySelectorAll(".book-link").forEach(function (link) {
+            link.addEventListener("click", function () {
+                if (link.dataset.class) byId("class-name").value = link.dataset.class;
+                if (link.dataset.type) byId("class-type").value = link.dataset.type;
+            });
+        });
+
+        // Show the booking page or the home page, depending on the address
+        function showPage() {
+            const booking = location.hash === "#booking";
+            byId("booking-view").hidden = !booking;
+            byId("home-view").hidden = booking;
+
+            const target = !booking && location.hash.length > 1 &&
+                byId(location.hash.slice(1));
+
+            if (target) {
+                target.scrollIntoView();
+            } else {
+                window.scrollTo(0, 0);
+            }
+        }
+
+        window.addEventListener("hashchange", showPage);
+        if (location.hash === "#booking") showPage();
+    })();
+    </script>
+
+</body>
+
+</html>
